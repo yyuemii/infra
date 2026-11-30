@@ -7,13 +7,11 @@
   services.lumi.k3s = {
     enable = true;
 
-    zfs = true;
-
     fluxcd = {
       enable = true;
 
       repository = "https://github.com/yyuemii/infra.git";
-      path = "cluster?ref=navi"; # TODO: remove when navi rewrite is merged into main
+      path = "kubernetes/cluster/flux-system/base?ref=navi"; # TODO: remove ?ref=navi rewrite is merged into main
     };
   };
 

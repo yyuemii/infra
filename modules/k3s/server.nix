@@ -26,7 +26,7 @@ in
       "--cluster-cidr=172.20.0.0/16"
       "--service-cidr=172.21.0.0/16"
       "--snapshotter=zfs"
-    ] ++ (lib.optional cfg.zfs "--snapshotter=zfs");
+    ];
   };
 
   systemd.services.k3s = {

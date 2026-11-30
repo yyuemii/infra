@@ -11,8 +11,6 @@
   options.services.lumi.k3s = {
     enable = lib.mkEnableOption "Enable k3s module";
 
-    zfs = lib.mkEnableOption "Enable zfs snapshotter";
-
     fluxcd = {
       enable = lib.mkEnableOption "Enable fluxcd module";
 
@@ -23,7 +21,7 @@
 
       path = lib.mkOption {
         type = lib.types.str;
-        description = "Path to where the cluster manifests are located";
+        description = "Path to where the flux system manifests are located in the repository";
       };
     };
   };

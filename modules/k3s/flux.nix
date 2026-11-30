@@ -7,7 +7,7 @@
 let
   cfg = config.services.lumi.k3s.fluxcd;
 
-  manifest = "${lib.replaceStrings [ "https://" ] [ "" ] cfg.repository}/${cfg.path}";
+  manifest = "${cfg.repository}/${cfg.path}";
 in
 {
   config = lib.mkIf cfg.enable {
@@ -42,12 +42,12 @@ in
         ExecStart = pkgs.writeShellScript "flux-bootstrap.sh" ''
           set -e
 
-          # install flux operator helm chart to install the neccessary bootstrap components
+          # install flux operator helm chart to get the crds neccessary for bootsrapping
           helm install flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
             --namespace flux-system \
             --create-namespace
 
-          # bootstrap flux instance from the cluster manifests
+          # apply the flux-system manifests to the cluster
           kubectl apply -k ${manifest}
         '';
       };
