@@ -11,7 +11,7 @@
       enable = true;
 
       repository = "https://github.com/yyuemii/infra.git";
-      path = "kubernetes/cluster/flux-system/base?ref=navi"; # TODO: remove ?ref=navi rewrite is merged into main
+      path = "kubernetes/cluster/flux-system/resources?ref=navi"; # TODO: remove ?ref=navi rewrite is merged into main
     };
   };
 
