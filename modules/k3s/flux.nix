@@ -43,7 +43,7 @@ in
           set -e
 
           # install flux operator helm chart to get the crds neccessary for bootsrapping
-          helm install flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
+          helm upgrade --install flux-operator oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator \
             --namespace flux-system \
             --create-namespace
 
