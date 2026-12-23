@@ -4,3 +4,4 @@ kind: Kustomization
 namespace: whoami
 resources:
   - ./namespace.yaml
+  - ./whoami/fluxtomization.yaml
