@@ -11,7 +11,7 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  path: "./kubernetes/cluster/step-ca/resources"
+  path: "./kubernetes/cluster/step-ca/step-ca/resources"
   dependsOn:
     - name: op-connect
       namespace: op-connect
