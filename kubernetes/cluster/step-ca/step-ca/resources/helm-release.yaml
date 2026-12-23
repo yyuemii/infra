@@ -25,6 +25,7 @@ spec:
       ca: true
       issuer: false
       certsAsSecret: true
+      configAsSecret: true
       sshHostCa: false
       sshUserCa: false
 
