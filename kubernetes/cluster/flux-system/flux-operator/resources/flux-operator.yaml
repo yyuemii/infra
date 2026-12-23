@@ -3,7 +3,6 @@ apiVersion: fluxcd.controlplane.io/v1
 kind: ResourceSet
 metadata:
   name: flux-operator
-  namespace: flux-system
 spec:
   inputs:
     - version: "*"
