@@ -18,3 +18,12 @@ spec:
   values:
     crds:
       enabled: true
+    volumes:
+      - name: ca-volume
+        secret:
+          secretName: cert-manager-ca
+    volumeMounts:
+      - name: ca-volume
+        mountPath: /etc/ssl/certs/ca-certificates.crt
+        subPath: intermediate_ca.crt
+        readOnly: true

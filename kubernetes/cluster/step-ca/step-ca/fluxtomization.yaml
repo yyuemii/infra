@@ -13,5 +13,7 @@ spec:
     namespace: flux-system
   path: "./kubernetes/cluster/step-ca/step-ca/resources"
   dependsOn:
+    - name: cert-manager
+      namespace: cert-manager
     - name: op-connect
       namespace: op-connect
