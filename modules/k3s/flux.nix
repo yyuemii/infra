@@ -16,8 +16,8 @@ in
       gitMinimal
     ];
 
-    systemd.services.flux-bootstrap = {
-      description = "Bootstraps a flux instance onto the k3s cluster using flux operator";
+    systemd.services.k3s-flux-bootstrap = {
+      description = "Bootstraps a flux instance onto the k3s cluster using the flux operator";
 
       after = [ "k3s.service" ];
       wants = [ "k3s.service" ];

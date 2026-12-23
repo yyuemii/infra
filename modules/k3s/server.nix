@@ -54,12 +54,4 @@ in
   networking.firewall.allowedTCPPorts = lib.mkIf cfg.enable [
     6443
   ];
-
-  services.onepassword-secrets.secrets = lib.mkIf cfg.enable {
-    k3sToken = {
-      reference = "op://lumi/infra-k3s-token/token";
-      mode = "0600";
-      services = [ "k3s" ];
-    };
-  };
 }

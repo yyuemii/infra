@@ -14,6 +14,16 @@ in
   # only enable if core k3s is enabled
   config = lib.mkIf cfg.enable {
     services.onepassword-secrets.secrets = {
+      # k3s cluster
+
+      k3sToken = {
+        reference = "op://lumi/infra-k3s-token/token";
+        mode = "0600";
+        services = [ "k3s" ];
+      };
+
+      # 1password connect
+
       opConnectToken = {
         reference = "op://lumi/infra-op-connect/token";
         mode = "0600";
@@ -27,8 +37,8 @@ in
       };
     };
 
-    systemd.services.secrets-bootstrap = {
-      description = "Bootstraps necessary secrets for k3s to function properly";
+    systemd.services.k3s-secrets-bootstrap = {
+      description = "Bootstraps the neccessary secrets for the k3s cluster";
 
       after = [ "k3s.service" ];
       wants = [ "k3s.service" ];
