@@ -5,6 +5,7 @@
 {
   imports = [
     ./flux.nix
+    ./secrets.nix
     ./server.nix
   ];
 
