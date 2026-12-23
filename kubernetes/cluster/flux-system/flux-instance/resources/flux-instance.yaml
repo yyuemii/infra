@@ -26,5 +26,5 @@ spec:
   sync:
     kind: GitRepository
     url: "https://github.com/yyuemii/infra.git"
-    ref: "refs/heads/navi" # TODO: remove when navi rewrite is merged into main
+    ref: "refs/heads/main"
     path: "kubernetes"
