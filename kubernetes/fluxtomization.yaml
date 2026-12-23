@@ -7,8 +7,25 @@ metadata:
 spec:
   interval: 1h
   targetNamespace: flux-system
+  prune: true
   sourceRef:
     kind: GitRepository
     name: flux-system
   path: "./kubernetes/cluster"
-  prune: true
+# ---
+# # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+# apiVersion: kustomize.toolkit.fluxcd.io/v1
+# kind: Kustomization
+# metadata:
+#   name: apps
+#   namespace: flux-system
+# spec:
+#   interval: 1h
+#   targetNamespace: flux-system
+#   prune: true
+#   sourceRef:
+#     kind: GitRepository
+#     name: flux-system
+#   path: "./kubernetes/apps"
+#   dependsOn:
+#     - name: cluster
