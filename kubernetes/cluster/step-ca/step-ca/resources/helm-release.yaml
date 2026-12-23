@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: step-ca
+spec:
+  releaseName: step-ca
+  interval: 1h
+  timeout: 5m
+  chart:
+    spec:
+      chart: step-certificates
+      sourceRef:
+        kind: HelmRepository
+        name: smallstep
+      interval: 1h
+  values:
+    fullnameOverride: step-ca
+
+    ca:
+      name: Lumi
+
+    existingSecrets:
+      enabled: true
+      ca: true
+      issuer: false
+      certsAsSecret: true
+      sshHostCa: false
+      sshUserCa: false
+
+    bootstrap:
+      secrets: false
+      enabled: false
+      configmaps: false
+
+    inject:
+      enabled: false
