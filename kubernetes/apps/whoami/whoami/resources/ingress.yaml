@@ -5,6 +5,8 @@ metadata:
   name: whoami
   annotations:
     cert-manager.io/cluster-issuer: step-ca
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   rules:
     - host: whoami.on.lu.mi
